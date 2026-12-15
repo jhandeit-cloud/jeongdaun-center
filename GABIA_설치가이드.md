@@ -94,7 +94,12 @@ My가비아 → 서비스 관리 → 호스팅 관리 콘솔 → 관리툴 → *
 ### 업로드 방법 (FileZilla 등 FTP 클라이언트 사용)
 1. [FileZilla](https://filezilla-project.org/) 설치 → 호스트/계정/비밀번호/포트 입력 후 접속
 2. 서버 쪽 **webroot 폴더**(보통 `html` 또는 `www`, 가비아 환경마다 다를 수 있음 — 접속하면 보이는 최상위 폴더)로 이동
-3. 이 프로젝트 폴더의 **다음 파일·폴더를 전부** webroot 바로 아래에 업로드합니다.
+3. **추천: 배포 폴더 자동 만들기** — 프로젝트 폴더의 **`배포폴더_만들기.bat`** 을 더블클릭하면
+   옆에 `jaega_center_배포` 폴더가 만들어집니다. 그 **안의 내용을 전부** webroot로 끌어다 놓으면 끝입니다.
+   (올리면 안 되는 `config.local.php`·문서·SQL·로컬 테스트 사진은 자동으로 빠지고, `config.php` 가
+   예시 값이거나 로컬 DB 정보이면 만들기를 중단하고 알려줍니다.)
+
+   직접 고를 때는 이 프로젝트 폴더의 **다음 파일·폴더를 전부** webroot 바로 아래에 업로드합니다.
 
 ```
 index.html, README.md(선택), mysql_setup.sql, config.php, .htaccess
