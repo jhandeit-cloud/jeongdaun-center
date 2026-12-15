@@ -159,7 +159,6 @@
   var form = document.getElementById('consultForm');
   var errBox = document.getElementById('formError');
   var btn = document.getElementById('submitBtn');
-  var C = window.SITE_CONFIG || {};
 
   function showError(msg) {
     errBox.textContent = msg;
@@ -201,23 +200,12 @@
     btn.textContent = '전송 중...';
 
     try {
-      if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) {
-        // 백엔드 미설정 시: 콘솔에 출력하고 성공 화면 표시 (개발용)
-        console.warn('SUPABASE 미설정 — 신청 내용:', payload);
-        await new Promise(function (r) { setTimeout(r, 600); });
-      } else {
-        var res = await fetch(C.SUPABASE_URL + '/rest/v1/consultations', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': C.SUPABASE_ANON_KEY,
-            'Authorization': 'Bearer ' + C.SUPABASE_ANON_KEY,
-            'Prefer': 'return=minimal',
-          },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-      }
+      var res = await fetch('/api/consultations.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       form.classList.add('hidden');
       document.getElementById('formSuccess').classList.remove('hidden');
       document.getElementById('formSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });

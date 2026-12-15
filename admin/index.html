@@ -183,7 +183,6 @@
 <script>
 (function () {
   var KEY = 'wc_admin_pw';
-  var CFG = window.SITE_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
   function pw() { return sessionStorage.getItem(KEY) || ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
@@ -206,7 +205,7 @@
   async function loadConsult() {
     $('consultError').classList.add('hidden');
     try {
-      consultCache = await api('/api/consultations');
+      consultCache = await api('/api/consultations.php');
       if (!Array.isArray(consultCache)) consultCache = [];
       renderConsult();
     } catch (e) {
@@ -240,7 +239,7 @@
       var row = consultCache[+t.dataset.ctoggle];
       var next = row.status === 'done' ? 'pending' : 'done';
       t.disabled = true;
-      try { await api('/api/consultations', 'PATCH', { id: row.id, status: next }); row.status = next; renderConsult(); }
+      try { await api('/api/consultations.php', 'PATCH', { id: row.id, status: next }); row.status = next; renderConsult(); }
       catch (err) { alert('상태 변경 실패: ' + err.message); t.disabled = false; }
     }
     if (d) {
@@ -258,7 +257,7 @@
   var noticeCache = [];
   async function loadNotice() {
     $('noticeError').classList.add('hidden');
-    try { noticeCache = await api('/api/notices'); if (!Array.isArray(noticeCache)) noticeCache = []; renderNotice(); }
+    try { noticeCache = await api('/api/notices.php'); if (!Array.isArray(noticeCache)) noticeCache = []; renderNotice(); }
     catch (e) {
       if (e.message === 'unauth') return logout();
       $('noticeError').textContent = '불러오기 실패: ' + e.message + ' (테이블이 생성됐는지 확인하세요)';
@@ -309,8 +308,8 @@
     };
     if (!payload.title || !payload.body) return;
     try {
-      if (id) await api('/api/notices', 'PATCH', Object.assign({ id: id }, payload));
-      else await api('/api/notices', 'POST', payload);
+      if (id) await api('/api/notices.php', 'PATCH', Object.assign({ id: id }, payload));
+      else await api('/api/notices.php', 'POST', payload);
       $('noticeModal').classList.add('hidden');
       loadNotice();
     } catch (err) { alert('저장 실패: ' + err.message); }
@@ -319,17 +318,17 @@
     var b = e.target.closest('button'); if (!b) return;
     var n;
     if (b.dataset.nedit != null) return openNoticeModal(noticeCache[+b.dataset.nedit]);
-    if (b.dataset.npin != null) { n = noticeCache[+b.dataset.npin]; try { await api('/api/notices', 'PATCH', { id: n.id, pinned: !n.pinned }); loadNotice(); } catch (x) { alert(x.message); } }
-    if (b.dataset.npub != null) { n = noticeCache[+b.dataset.npub]; try { await api('/api/notices', 'PATCH', { id: n.id, published: !n.published }); loadNotice(); } catch (x) { alert(x.message); } }
-    if (b.dataset.ndel != null) { n = noticeCache[+b.dataset.ndel]; if (confirm('이 공지를 삭제할까요?')) { try { await api('/api/notices', 'DELETE', { id: n.id }); loadNotice(); } catch (x) { alert(x.message); } } }
+    if (b.dataset.npin != null) { n = noticeCache[+b.dataset.npin]; try { await api('/api/notices.php', 'PATCH', { id: n.id, pinned: !n.pinned }); loadNotice(); } catch (x) { alert(x.message); } }
+    if (b.dataset.npub != null) { n = noticeCache[+b.dataset.npub]; try { await api('/api/notices.php', 'PATCH', { id: n.id, published: !n.published }); loadNotice(); } catch (x) { alert(x.message); } }
+    if (b.dataset.ndel != null) { n = noticeCache[+b.dataset.ndel]; if (confirm('이 공지를 삭제할까요?')) { try { await api('/api/notices.php', 'DELETE', { id: n.id }); loadNotice(); } catch (x) { alert(x.message); } } }
   });
 
   /* ---------------- 갤러리 ---------------- */
   var galleryCache = [];
-  function imgUrl(path) { return CFG.SUPABASE_URL + '/storage/v1/object/public/gallery/' + path; }
+  function imgUrl(path) { return '/uploads/gallery/' + path; }
   async function loadGallery() {
     $('galleryError').classList.add('hidden');
-    try { galleryCache = await api('/api/gallery'); if (!Array.isArray(galleryCache)) galleryCache = []; renderGallery(); }
+    try { galleryCache = await api('/api/gallery.php'); if (!Array.isArray(galleryCache)) galleryCache = []; renderGallery(); }
     catch (e) {
       if (e.message === 'unauth') return logout();
       $('galleryError').textContent = '불러오기 실패: ' + e.message + ' (테이블/버킷 생성 여부 확인)';
@@ -391,10 +390,10 @@
     var btn = $('gf-submit'); btn.disabled = true; btn.textContent = '저장 중...';
     try {
       if (id) {
-        await api('/api/gallery', 'PATCH', { id: id, title: $('gf-title').value.trim(), sort_order: +$('gf-sort').value || 0, published: $('gf-published').checked });
+        await api('/api/gallery.php', 'PATCH', { id: id, title: $('gf-title').value.trim(), sort_order: +$('gf-sort').value || 0, published: $('gf-published').checked });
       } else {
         if (!pendingDataUrl) { alert('사진을 선택하세요.'); btn.disabled = false; btn.textContent = '저장'; return; }
-        await api('/api/gallery', 'POST', { dataUrl: pendingDataUrl, title: $('gf-title').value.trim(), sort_order: +$('gf-sort').value || 0, published: $('gf-published').checked });
+        await api('/api/gallery.php', 'POST', { dataUrl: pendingDataUrl, title: $('gf-title').value.trim(), sort_order: +$('gf-sort').value || 0, published: $('gf-published').checked });
       }
       $('galleryModal').classList.add('hidden');
       loadGallery();
@@ -405,8 +404,8 @@
     var b = e.target.closest('button'); if (!b) return;
     var g;
     if (b.dataset.gedit != null) return openGalleryModal(galleryCache[+b.dataset.gedit]);
-    if (b.dataset.gpub != null) { g = galleryCache[+b.dataset.gpub]; try { await api('/api/gallery', 'PATCH', { id: g.id, published: !g.published }); loadGallery(); } catch (x) { alert(x.message); } }
-    if (b.dataset.gdel != null) { g = galleryCache[+b.dataset.gdel]; if (confirm('이 사진을 삭제할까요?')) { try { await api('/api/gallery', 'DELETE', { id: g.id }); loadGallery(); } catch (x) { alert(x.message); } } }
+    if (b.dataset.gpub != null) { g = galleryCache[+b.dataset.gpub]; try { await api('/api/gallery.php', 'PATCH', { id: g.id, published: !g.published }); loadGallery(); } catch (x) { alert(x.message); } }
+    if (b.dataset.gdel != null) { g = galleryCache[+b.dataset.gdel]; if (confirm('이 사진을 삭제할까요?')) { try { await api('/api/gallery.php', 'DELETE', { id: g.id }); loadGallery(); } catch (x) { alert(x.message); } } }
   });
 
   /* ---------------- 공통 ---------------- */
@@ -448,7 +447,7 @@
     e.preventDefault();
     $('loginError').classList.add('hidden');
     sessionStorage.setItem(KEY, $('pw').value);
-    try { await api('/api/consultations'); showDash(); }
+    try { await api('/api/consultations.php'); showDash(); }
     catch (err) { sessionStorage.removeItem(KEY); $('loginError').classList.remove('hidden'); }
   });
   $('logoutBtn').addEventListener('click', logout);

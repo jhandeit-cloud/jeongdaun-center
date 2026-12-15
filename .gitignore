@@ -6,5 +6,11 @@ node_modules/
 .DS_Store
 *.log
 /screenshots/
+config.php
+config.local.php
 
 이미지/
+
+# 갤러리 업로드 사진(로컬 테스트·운영 데이터)은 Git에 올리지 않음
+/uploads/gallery/*
+!/uploads/gallery/.gitkeep

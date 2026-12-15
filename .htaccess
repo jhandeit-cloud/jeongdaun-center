@@ -1,0 +1,11 @@
+# config.php · SQL 파일은 브라우저로 직접 열리지 않도록 차단합니다.
+# (PHP 코드 내부에서 require 로 읽는 것은 막지 않습니다.)
+<FilesMatch "\.(sql)$|^config\.php$|^config\.local\.php$|^config\.example\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

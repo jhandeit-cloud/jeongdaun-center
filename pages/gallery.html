@@ -44,12 +44,11 @@
 <script src="/js/site.js"></script>
 <script>
 (function () {
-  var C = window.SITE_CONFIG || {};
   var grid = document.getElementById('galleryGrid');
   var state = document.getElementById('galleryState');
   var lb = document.getElementById('lightbox');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-  function url(p) { return C.SUPABASE_URL + '/storage/v1/object/public/gallery/' + p; }
+  function url(p) { return '/uploads/gallery/' + p; }
   function render(items) {
     if (!items.length) { state.textContent = '등록된 사진이 없습니다.'; return; }
     grid.innerHTML = items.map(function (g) {
@@ -70,10 +69,7 @@
   lb.addEventListener('click', function () { lb.classList.add('hidden'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.add('hidden'); });
 
-  if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) { state.textContent = '등록된 사진이 없습니다.'; return; }
-  fetch(C.SUPABASE_URL + '/rest/v1/gallery_items?select=title,image_path&published=eq.true&order=sort_order.asc,created_at.desc', {
-    headers: { apikey: C.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + C.SUPABASE_ANON_KEY },
-  })
+  fetch('/api/gallery.php')
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (d) { render(Array.isArray(d) ? d : []); })
     .catch(function () { state.textContent = '사진을 불러오지 못했습니다.'; });

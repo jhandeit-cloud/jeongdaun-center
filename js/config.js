@@ -1,5 +1,4 @@
 // 정다운재가노인복지센터 - 사이트 설정
-// Supabase 키는 배포 시 실제 값으로 교체하세요 (Phase 3).
 window.SITE_CONFIG = {
   centerName: '정다운재가노인복지센터',
   centerShort: '정다운',
@@ -16,7 +15,6 @@ window.SITE_CONFIG = {
   mapEmbed: 'https://www.google.com/maps?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B3%84%EC%96%91%EA%B5%AC%20%EA%B3%84%EC%96%91%EC%82%B0%EB%A1%9C%2015&z=17&hl=ko&output=embed',
   mapLink: 'https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B3%84%EC%96%91%EA%B5%AC%20%EA%B3%84%EC%96%91%EC%82%B0%EB%A1%9C%2015',
   kakaoChannel: '', // 카카오톡 채널 URL (있으면 입력)
-  // Supabase (상담신청 저장) — publishable 키는 공개되어도 안전 (RLS로 보호)
-  SUPABASE_URL: 'https://qtaiqqtzddjlyxpzypro.supabase.co',
-  SUPABASE_ANON_KEY: 'sb_publishable_Vtg30YSUKnooQJO_LL2dxg_Hr_58dHC',
+  // 상담신청·공지사항·갤러리는 /api/*.php (가비아 서버의 PHP + MySQL) 를 직접 호출합니다.
+  // 별도의 API 주소 설정이 필요 없습니다.
 };

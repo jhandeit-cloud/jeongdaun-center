@@ -35,7 +35,6 @@
 <script src="/js/site.js"></script>
 <script>
 (function () {
-  var C = window.SITE_CONFIG || {};
   var listEl = document.getElementById('noticeList');
   var stateEl = document.getElementById('noticeState');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); }
@@ -56,10 +55,7 @@
     stateEl.classList.add('hidden');
     listEl.classList.remove('hidden');
   }
-  if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) { stateEl.textContent = '등록된 공지사항이 없습니다.'; return; }
-  fetch(C.SUPABASE_URL + '/rest/v1/notices?select=category,title,body,pinned,created_at&published=eq.true&order=pinned.desc,created_at.desc', {
-    headers: { apikey: C.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + C.SUPABASE_ANON_KEY },
-  })
+  fetch('/api/notices.php')
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (data) { render(Array.isArray(data) ? data : []); })
     .catch(function () { stateEl.textContent = '공지사항을 불러오지 못했습니다.'; });
