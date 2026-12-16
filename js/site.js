@@ -15,7 +15,6 @@
       { label: '방문요양', href: '/pages/service-care.html' },
       { label: '방문목욕', href: '/pages/service-bath.html' },
       { label: '방문상담', href: '/pages/service-consult.html' },
-      { label: '복지용구', href: '/pages/service-equipment.html' },
     ]},
     { label: '고객지원', href: '/pages/notice.html', children: [
       { label: '공지사항', href: '/pages/notice.html' },

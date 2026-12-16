@@ -9,3 +9,8 @@
     Deny from all
   </IfModule>
 </FilesMatch>
+
+# 복지용구 서비스 종료(2026-12): 예전 주소는 방문요양 안내로 보냅니다.
+<IfModule mod_alias.c>
+  Redirect 301 /pages/service-equipment.html /pages/service-care.html
+</IfModule>

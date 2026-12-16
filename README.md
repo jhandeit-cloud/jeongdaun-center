@@ -16,7 +16,6 @@ jaega_center/
 │   ├── service-care.html     서비스안내 > 방문요양
 │   ├── service-bath.html     서비스안내 > 방문목욕
 │   ├── service-consult.html  서비스안내 > 방문상담
-│   ├── service-equipment.html 서비스안내 > 복지용구
 │   ├── notice.html           고객지원 > 공지사항 (공개 API 호출)
 │   ├── contact.html          고객지원 > 상담신청 (폼 → API 저장)
 │   └── gallery.html          갤러리 (공개 API 호출)
